@@ -1,8 +1,10 @@
 """Module 1: leakage-free data pipeline.
 
 Commands (run from the repo root):
-    python -m src.data_pipeline export            # download PlantVillage (HF) -> data/plantvillage + metadata.csv
-    python -m src.data_pipeline folder --src DIR  # alternative: build metadata.csv from class sub-folders
+    python -m src.data_pipeline github --src DIR  # RECOMMENDED: DIR = clone of spMohanty/PlantVillage-Dataset;
+                                                  #   reads raw/color + leaf-map.json -> metadata.csv with leaf ids
+    python -m src.data_pipeline folder --src DIR  # fallback: class sub-folders, no leaf ids (stratified only)
+    python -m src.data_pipeline export            # (old) Hugging Face route; no longer ships images, do not use
     python -m src.data_pipeline split             # build + lock Train/Val/Test split, save artifacts
     python -m src.data_pipeline verify            # re-check the locked split
 
@@ -125,6 +127,70 @@ def build_metadata_from_folder(cfg: dict, src: str | Path) -> pd.DataFrame:
     df.to_csv(out, index=False)
     print(f"Wrote {len(df)} rows -> {out}. NOTE: no leaf ids, split will be stratified only.")
     print(f"Set paths.data_dir in the config to {src} (or copy the folder to {p(cfg, 'data_dir')}).")
+    return df
+
+
+def _leaf_keys(filename: str) -> list[str]:
+    """Candidate leaf-map keys for a raw/color file, e.g. '<uuid>___Mary_HL 9180.JPG' -> 'mary_hl 9180'."""
+    stem = Path(filename).stem
+    tail = stem.split("___", 1)[-1]
+    return [tail.lower(), tail, stem.lower()]
+
+
+def build_metadata_with_leafmap(cfg: dict, repo_dir: str | Path) -> pd.DataFrame:
+    """Read raw/color + leaf-map.json from a clone of spMohanty/PlantVillage-Dataset.
+
+    leaf-map.json maps an image key (the 'Source number' tail of the file name) to ["Class:::leaf_number"].
+    Images that share class + leaf_number are photos of the same physical leaf and become one split group.
+    Images that cannot be matched are treated as their own single-image group (reported below), which can
+    only make the split less strict for those images, never wrong.
+    """
+    repo = Path(repo_dir)
+    color = repo / "raw" / "color"
+    map_file = repo / "leaf-map.json"
+    if not color.is_dir() or not map_file.is_file():
+        raise FileNotFoundError(f"Expected {color} and {map_file}. Clone https://github.com/spMohanty/PlantVillage-Dataset first.")
+    with open(map_file, "r", encoding="utf-8") as f:
+        leaf_map = json.load(f)
+
+    exts = {".jpg", ".jpeg", ".png"}
+    rows, n_nokey, n_noclass = [], 0, 0
+    for cls_dir in sorted(x for x in color.iterdir() if x.is_dir()):
+        for f in sorted(cls_dir.iterdir()):
+            if f.suffix.lower() not in exts:
+                continue
+            entries = next((leaf_map[k] for k in _leaf_keys(f.name) if k in leaf_map), None)
+            leaf = None
+            if entries is None:
+                n_nokey += 1
+            else:
+                for e in entries:
+                    cls, _, num = str(e).rpartition(":::")
+                    if cls == cls_dir.name:
+                        leaf = num
+                        break
+                if leaf is None:
+                    n_noclass += 1
+            rows.append({"path": f"{cls_dir.name}/{f.name}", "label": cls_dir.name, "leaf_id": leaf, "hf_split": ""})
+
+    df = pd.DataFrame(rows)
+    solo = df["leaf_id"].isna()
+    df.loc[solo, "leaf_id"] = [f"solo{i}" for i in df.index[solo]]
+
+    n, n_solo = len(df), int(solo.sum())
+    groups = (df["label"] + "__" + df["leaf_id"].astype(str)).nunique()
+    per_group = df.groupby([df["label"], df["leaf_id"].astype(str)]).size()
+    print(f"Images found:           {n}")
+    print(f"Matched to a leaf:      {n - n_solo} ({100 * (n - n_solo) / max(n, 1):.1f}%)")
+    print(f"  no key in leaf-map:   {n_nokey}")
+    print(f"  key but wrong class:  {n_noclass}")
+    print(f"Leaf groups:            {groups}  (images per group: mean {per_group.mean():.2f}, max {per_group.max()})")
+    if n_solo / max(n, 1) > 0.10:
+        print("WARNING: more than 10% of images could not be matched to a leaf. Send this output to your helper before continuing.", file=sys.stderr)
+    out = p(cfg, "metadata_csv")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(out, index=False)
+    print(f"Wrote {n} rows -> {out}")
     return df
 
 
@@ -304,7 +370,7 @@ def make_dataset(frame: pd.DataFrame, class_to_idx: dict, cfg: dict, preprocess:
 # --------------------------------------------------------------------------- CLI
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["export", "folder", "split", "verify"])
+    ap.add_argument("command", choices=["github", "export", "folder", "split", "verify"])
     ap.add_argument("--config", default=None)
     ap.add_argument("--src", default=None, help="class-per-folder dataset root (for 'folder')")
     ap.add_argument("--force", action="store_true", help="overwrite a locked split (avoid!)")
@@ -312,8 +378,12 @@ def main(argv=None) -> None:
     cfg = load_config(a.config)
     set_seed(cfg["seed"])
 
-    if a.command == "export":
-        export_hf_dataset(cfg)
+    if a.command == "github":
+        if not a.src:
+            ap.error("--src is required for 'github' (path of the PlantVillage-Dataset clone)")
+        build_metadata_with_leafmap(cfg, a.src)
+    elif a.command == "export":
+        sys.exit("The Hugging Face route no longer ships images. Use: python -m src.data_pipeline github --src <clone of spMohanty/PlantVillage-Dataset>")
     elif a.command == "folder":
         if not a.src:
             ap.error("--src is required for 'folder'")
