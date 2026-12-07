@@ -1,0 +1,4 @@
+# Weights over 50 MB (ResNet-50 will be) go through Git LFS.
+saved_models/baselines/*.keras filter=lfs diff=lfs merge=lfs -text
+saved_models/baselines/*.pt filter=lfs diff=lfs merge=lfs -text
+saved_models/baselines/*.safetensors filter=lfs diff=lfs merge=lfs -text
