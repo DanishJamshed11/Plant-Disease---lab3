@@ -1,0 +1,51 @@
+# Lab 3 config: every seed, ratio, hyperparameter and path lives here.
+# Paths are relative to the repo root.
+
+seed: 42
+
+paths:
+  data_dir: data/plantvillage                      # exported images (git-ignored)
+  metadata_csv: data/plantvillage/metadata.csv     # path,label,leaf_id,hf_split
+  preprocessors_dir: saved_models/preprocessors
+  baselines_dir: saved_models/baselines
+  manifest: saved_models/weights_manifest.json
+  experiments_dir: experiments
+
+data:
+  hf_dataset: mohanty/PlantVillage   # original PlantVillage, has leaf_id (no offline augmentation)
+  hf_config: color
+  # Leave as null to auto-detect from the dataset features.
+  image_col: null
+  label_col: null
+  leaf_col: null
+  image_size: [224, 224]
+  num_channels: 3
+
+# Leaf-grouped, class-stratified split built from 20 folds:
+# 14 train (70%), 3 val (15%), 3 test (15%).
+split:
+  n_folds: 20
+  train_folds: 14
+  val_folds: 3
+  test_folds: 3
+
+training:
+  batch_size: 32
+  dropout: 0.3
+  early_stopping_patience: 5
+  # Custom CNN is trained from scratch in one stage.
+  scratch_epochs: 20
+  scratch_lr: 0.001
+  # Pretrained models: stage 1 trains the new head, stage 2 fine-tunes the top layers.
+  head_epochs: 5
+  head_lr: 0.001
+  finetune_epochs: 15
+  finetune_lr: 0.00001
+  unfreeze_layers: 30
+
+# Same four baselines, same splits, same callbacks.
+models: [custom_cnn, mobilenetv2, resnet50, efficientnetb0]
+
+benchmark:
+  latency_warmup: 10
+  latency_runs: 100
