@@ -32,14 +32,14 @@ split:
 training:
   batch_size: 32
   dropout: 0.3
-  early_stopping_patience: 5
+  early_stopping_patience: 3
   # Custom CNN is trained from scratch in one stage.
-  scratch_epochs: 20
+  scratch_epochs: 12
   scratch_lr: 0.001
   # Pretrained models: stage 1 trains the new head, stage 2 fine-tunes the top layers.
-  head_epochs: 5
+  head_epochs: 3
   head_lr: 0.001
-  finetune_epochs: 15
+  finetune_epochs: 7
   finetune_lr: 0.00001
   unfreeze_layers: 30
 

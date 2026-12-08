@@ -124,12 +124,15 @@ def plot_learning_curves(history, path, title, stage_ends=None):
 # --------------------------------------------------------------------------- model-level evaluation (TensorFlow)
 def measure_latency(model, sample, warmup=10, runs=100):
     """ms per sample at batch size 1, after warm-up. `sample` is one preprocessed image [1,H,W,3]."""
+    import tensorflow as tf
+
+    fn = tf.function(lambda x: model(x, training=False))  # compiled graph; eager mode adds large per-layer overhead
     for _ in range(warmup):
-        model(sample, training=False).numpy()
+        fn(sample).numpy()
     times = []
     for _ in range(runs):
         t0 = time.perf_counter()
-        model(sample, training=False).numpy()  # .numpy() forces the result to be computed
+        fn(sample).numpy()  # .numpy() forces the result to be computed
         times.append((time.perf_counter() - t0) * 1000)
     return float(np.mean(times)), float(np.percentile(times, 95))
 
