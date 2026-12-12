@@ -12,7 +12,20 @@ Task: classify a leaf image (`224x224x3`) into 38 crop-disease classes (softmax,
 
 Reference code (cited, not copied): `zaidmasudshaikh/plant-disease-detection`.
 Background paper: Mohanty et al. (2016), doi:10.3389/fpls.2016.01419. The 2024-2026 papers are in `docs/literature_table.md`.
+## Quick start: reload the trained weights (demo)
 
+Weights are attached to the GitHub Release `v1.0-lab3` as `baselines_weights.zip` (too large for Git).
+
+```bash
+git clone https://github.com/DanishJamshed11/Plant-Disease---lab3.git
+cd Plant-Disease---lab3
+pip install -r requirements.txt
+# download baselines_weights.zip from the Releases page, then:
+unzip baselines_weights.zip      # creates saved_models/baselines/*.keras
+python load_check.py             # reloads all 4 baselines and predicts a sample image
+```
+
+Results (locked test set, 8,212 images): see `experiments/lab3_baselines_table.md`.
 ## Run everything on Google Colab (GPU runtime)
 
 ```bash
