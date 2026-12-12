@@ -25,15 +25,15 @@ def main():
     class_to_idx = load_class_map(cfg)
     idx_to_class = {v: k for k, v in class_to_idx.items()}
     manifest = json.load(open(p(cfg, "manifest")))["models"]
-    _, _, test_df = load_split_frames(cfg)
 
-    if a.image:
+    if a.image:  # needs no dataset: only the saved weights, manifest and class map
         import pandas as pd
 
-        frame = pd.DataFrame({"path": [a.image], "label": [test_df["label"].iloc[0]]})
+        frame = pd.DataFrame({"path": [a.image], "label": [next(iter(class_to_idx))]})  # dummy label, not used
         cfg["paths"]["data_dir"] = "/"  # absolute image path
         true_label = "(unknown)"
     else:
+        _, _, test_df = load_split_frames(cfg)
         frame = test_df.head(1)
         true_label = frame["label"].iloc[0]
 
