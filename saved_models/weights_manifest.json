@@ -1,0 +1,103 @@
+{
+  "models": {
+    "mobilenetv2": {
+      "baseline_id": 2,
+      "model": "mobilenetv2",
+      "file": "baseline_2_mobilenetv2_best.keras",
+      "framework": "keras 3.15.1 / tensorflow 2.21.0",
+      "params": 2306662,
+      "params_M": 2.307,
+      "size_mb": 22.3,
+      "best_val_epoch": 4,
+      "best_val_loss": 0.14788,
+      "best_val_accuracy": 0.95317,
+      "epochs_run": 5,
+      "stage_end_epochs": [
+        2,
+        5
+      ],
+      "pretrained": true,
+      "preprocess": "mobilenet_v2",
+      "input_shape": [
+        224,
+        224,
+        3
+      ],
+      "trained_at": "2026-12-10T05:03:55"
+    },
+    "efficientnetb0": {
+      "baseline_id": 4,
+      "model": "efficientnetb0",
+      "file": "baseline_4_efficientnetb0_best.keras",
+      "framework": "keras 3.15.1 / tensorflow 2.21.0",
+      "params": 4098249,
+      "params_M": 4.098,
+      "size_mb": 29.51,
+      "best_val_epoch": 5,
+      "best_val_loss": 0.11446,
+      "best_val_accuracy": 0.96124,
+      "epochs_run": 5,
+      "stage_end_epochs": [
+        2,
+        5
+      ],
+      "pretrained": true,
+      "preprocess": "efficientnet",
+      "input_shape": [
+        224,
+        224,
+        3
+      ],
+      "trained_at": "2026-12-10T05:44:55"
+    },
+    "custom_cnn": {
+      "baseline_id": 1,
+      "model": "custom_cnn",
+      "file": "baseline_1_custom_cnn_best.keras",
+      "framework": "keras 3.13.2 / tensorflow 2.21.0",
+      "params": 1250694,
+      "params_M": 1.251,
+      "size_mb": 15.13,
+      "best_val_epoch": 4,
+      "best_val_loss": 0.47674,
+      "best_val_accuracy": 0.84593,
+      "epochs_run": 7,
+      "stage_end_epochs": [
+        7
+      ],
+      "pretrained": false,
+      "preprocess": "rescale_01",
+      "input_shape": [
+        224,
+        224,
+        3
+      ],
+      "trained_at": "2026-12-10T05:32:49"
+    },
+    "resnet50": {
+      "baseline_id": 3,
+      "model": "resnet50",
+      "file": "baseline_3_resnet50_best.keras",
+      "framework": "keras 3.13.2 / tensorflow 2.21.0",
+      "params": 23665574,
+      "params_M": 23.666,
+      "size_mb": 211.39,
+      "best_val_epoch": 5,
+      "best_val_loss": 0.07961,
+      "best_val_accuracy": 0.9731,
+      "epochs_run": 5,
+      "stage_end_epochs": [
+        2,
+        5
+      ],
+      "pretrained": true,
+      "preprocess": "resnet50",
+      "input_shape": [
+        224,
+        224,
+        3
+      ],
+      "trained_at": "2026-12-10T05:53:42"
+    }
+  }
+}

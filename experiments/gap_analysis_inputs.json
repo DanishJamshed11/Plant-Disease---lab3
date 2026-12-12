@@ -1,0 +1,226 @@
+{
+  "mobilenetv2": {
+    "top_confusions": [
+      {
+        "true": "Corn_(maize)___Northern_Leaf_Blight",
+        "predicted": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "count": 33
+      },
+      {
+        "true": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "predicted": "Tomato___Target_Spot",
+        "count": 16
+      },
+      {
+        "true": "Tomato___Septoria_leaf_spot",
+        "predicted": "Tomato___Bacterial_spot",
+        "count": 12
+      },
+      {
+        "true": "Tomato___Late_blight",
+        "predicted": "Tomato___Leaf_Mold",
+        "count": 11
+      },
+      {
+        "true": "Tomato___Late_blight",
+        "predicted": "Tomato___Target_Spot",
+        "count": 11
+      }
+    ],
+    "lowest_f1_classes": [
+      {
+        "class": "Tomato___Early_blight",
+        "f1": 0.6752136752136753,
+        "support": 136
+      },
+      {
+        "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "f1": 0.7108433734939759,
+        "support": 70
+      },
+      {
+        "class": "Potato___healthy",
+        "f1": 0.7567567567567568,
+        "support": 16
+      },
+      {
+        "class": "Corn_(maize)___Northern_Leaf_Blight",
+        "f1": 0.8296296296296296,
+        "support": 147
+      },
+      {
+        "class": "Tomato___Target_Spot",
+        "f1": 0.8307692307692308,
+        "support": 218
+      }
+    ]
+  },
+  "efficientnetb0": {
+    "top_confusions": [
+      {
+        "true": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "predicted": "Corn_(maize)___Northern_Leaf_Blight",
+        "count": 19
+      },
+      {
+        "true": "Tomato___Early_blight",
+        "predicted": "Tomato___Target_Spot",
+        "count": 18
+      },
+      {
+        "true": "Tomato___Late_blight",
+        "predicted": "Tomato___Early_blight",
+        "count": 16
+      },
+      {
+        "true": "Tomato___Bacterial_spot",
+        "predicted": "Tomato___Target_Spot",
+        "count": 16
+      },
+      {
+        "true": "Tomato___Bacterial_spot",
+        "predicted": "Tomato___Septoria_leaf_spot",
+        "count": 12
+      }
+    ],
+    "lowest_f1_classes": [
+      {
+        "class": "Tomato___Early_blight",
+        "f1": 0.6810344827586207,
+        "support": 136
+      },
+      {
+        "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "f1": 0.7786259541984732,
+        "support": 70
+      },
+      {
+        "class": "Tomato___Target_Spot",
+        "f1": 0.8297872340425532,
+        "support": 218
+      },
+      {
+        "class": "Potato___healthy",
+        "f1": 0.8823529411764706,
+        "support": 16
+      },
+      {
+        "class": "Tomato___Late_blight",
+        "f1": 0.8827586206896552,
+        "support": 303
+      }
+    ]
+  },
+  "custom_cnn": {
+    "top_confusions": [
+      {
+        "true": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "predicted": "Tomato___Target_Spot",
+        "count": 79
+      },
+      {
+        "true": "Raspberry___healthy",
+        "predicted": "Strawberry___healthy",
+        "count": 55
+      },
+      {
+        "true": "Pepper,_bell___healthy",
+        "predicted": "Apple___Black_rot",
+        "count": 44
+      },
+      {
+        "true": "Tomato___Late_blight",
+        "predicted": "Potato___Late_blight",
+        "count": 39
+      },
+      {
+        "true": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+        "predicted": "Strawberry___Leaf_scorch",
+        "count": 33
+      }
+    ],
+    "lowest_f1_classes": [
+      {
+        "class": "Raspberry___healthy",
+        "f1": 0.14492753623188406,
+        "support": 61
+      },
+      {
+        "class": "Strawberry___healthy",
+        "f1": 0.5454545454545454,
+        "support": 68
+      },
+      {
+        "class": "Tomato___Early_blight",
+        "f1": 0.5545454545454546,
+        "support": 136
+      },
+      {
+        "class": "Peach___healthy",
+        "f1": 0.631578947368421,
+        "support": 47
+      },
+      {
+        "class": "Tomato___Tomato_mosaic_virus",
+        "f1": 0.6486486486486487,
+        "support": 57
+      }
+    ]
+  },
+  "resnet50": {
+    "top_confusions": [
+      {
+        "true": "Tomato___Target_Spot",
+        "predicted": "Tomato___healthy",
+        "count": 35
+      },
+      {
+        "true": "Tomato___Leaf_Mold",
+        "predicted": "Tomato___Septoria_leaf_spot",
+        "count": 20
+      },
+      {
+        "true": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "predicted": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "count": 18
+      },
+      {
+        "true": "Tomato___Spider_mites Two-spotted_spider_mite",
+        "predicted": "Tomato___healthy",
+        "count": 14
+      },
+      {
+        "true": "Tomato___Late_blight",
+        "predicted": "Tomato___healthy",
+        "count": 12
+      }
+    ],
+    "lowest_f1_classes": [
+      {
+        "class": "Tomato___Early_blight",
+        "f1": 0.816,
+        "support": 136
+      },
+      {
+        "class": "Tomato___Target_Spot",
+        "f1": 0.8345323741007195,
+        "support": 218
+      },
+      {
+        "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "f1": 0.8428571428571429,
+        "support": 70
+      },
+      {
+        "class": "Tomato___healthy",
+        "f1": 0.8738574040219378,
+        "support": 239
+      },
+      {
+        "class": "Tomato___Leaf_Mold",
+        "f1": 0.9049429657794676,
+        "support": 144
+      }
+    ]
+  }
+}

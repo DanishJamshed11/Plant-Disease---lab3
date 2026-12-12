@@ -1,0 +1,16 @@
+{
+  "image_size": [
+    224,
+    224
+  ],
+  "channels": 3,
+  "normalization_per_model": {
+    "custom_cnn": "rescale_01",
+    "mobilenetv2": "mobilenet_v2",
+    "resnet50": "resnet50",
+    "efficientnetb0": "efficientnet"
+  },
+  "fitted_on_training_data": false,
+  "note": "All normalisation is a fixed function (rescale or the Keras per-model preprocess_input); nothing is fitted on any split.",
+  "augmentation": "train only, applied on the fly: horizontal+vertical flip, rotation 0.1, zoom 0.1"
+}

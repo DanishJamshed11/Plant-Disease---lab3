@@ -1,0 +1,22 @@
+{
+  "n_images": 54305,
+  "n_classes": 38,
+  "grouped_by_leaf": true,
+  "n_groups": 20789,
+  "images_with_leaf_info": 41111,
+  "images_without_leaf_info_split_individually": 13194,
+  "counts": {
+    "train": 37915,
+    "val": 8178,
+    "test": 8212
+  },
+  "ratios": {
+    "train": 0.6982,
+    "val": 0.1506,
+    "test": 0.1512
+  },
+  "file_overlap": 0,
+  "group_overlap": 0,
+  "seed": 42,
+  "paths_sha256": "a2161ce11f0ecd3c04f3c57199ae105791786124829d5417a15551d1225fa1ef"
+}
