@@ -93,3 +93,33 @@ git tag v1.0-lab3 && git push --tags
 ```
 
 Rules respected: real local training (no LLM API wrappers), modular `.py` files, per-member commits.
+
+---
+
+# Lab 4: Proposed model and ablation study (tag `v2.0-lab4`)
+
+Multi-scale residual CNN trained from scratch (4.16 M parameters) with label smoothing.
+
+```bash
+pip install -r requirements.txt
+python src/inference.py --image leaf.jpg --gradcam overlay.png   # loads saved weights only
+```
+
+| Model | Test accuracy | Macro-F1 |
+|---|---|---|
+| Custom CNN | 85.53 | 79.83 |
+| MobileNetV2 | 94.73 | 92.63 |
+| EfficientNet-B0 | 95.92 | 94.74 |
+| ResNet-50 | 96.75 | 96.30 |
+| **Proposed** | **99.00** | **98.76** |
+
+The proposed model was trained for more epochs than the baselines.
+
+| What | Where |
+|---|---|
+| Report | `Lab4_Technical_Report.pdf` |
+| Model / training / ablation / evaluation | `src/proposed_model.py`, `src/train_proposed.py`, `src/ablation_study.py`, `src/evaluate_proposed.py` |
+| Inference (`ModelPredictor`, Grad-CAM) | `src/inference.py` |
+| Weights | `saved_models/proposed/`, `saved_models/ablations/` |
+| Results | `experiments/lab4_ablation_table.csv`, `experiments/lab4/` |
+| Kaggle notebooks used for the training runs | `notebooks/` |

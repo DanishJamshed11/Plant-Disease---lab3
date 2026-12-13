@@ -99,5 +99,24 @@
       ],
       "trained_at": "2026-12-10T05:53:42"
     }
+  },
+  "proposed": {
+    "model": "multiscale_residual_cnn",
+    "file": "saved_models/proposed/best_model.keras",
+    "framework": "keras 3.13.2 (TensorFlow)",
+    "params": 4156662,
+    "size_mb": 16.9,
+    "best_val_epoch": 30,
+    "best_val_accuracy": 0.99181,
+    "epochs_run": 30,
+    "pretrained": false,
+    "preprocess": "rescale_01",
+    "input_shape": [
+      224,
+      224,
+      3
+    ],
+    "test_accuracy": 0.99001,
+    "test_macro_f1": 0.98764
   }
 }

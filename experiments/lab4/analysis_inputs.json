@@ -1,0 +1,87 @@
+{
+  "errors": 82,
+  "top_confusions": [
+    {
+      "true": "Tomato___Late_blight",
+      "predicted": "Tomato___Early_blight",
+      "count": 9
+    },
+    {
+      "true": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "predicted": "Corn_(maize)___Northern_Leaf_Blight",
+      "count": 6
+    },
+    {
+      "true": "Tomato___Target_Spot",
+      "predicted": "Tomato___Septoria_leaf_spot",
+      "count": 5
+    },
+    {
+      "true": "Tomato___Leaf_Mold",
+      "predicted": "Tomato___Septoria_leaf_spot",
+      "count": 4
+    },
+    {
+      "true": "Pepper,_bell___Bacterial_spot",
+      "predicted": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "count": 4
+    },
+    {
+      "true": "Grape___Black_rot",
+      "predicted": "Grape___Esca_(Black_Measles)",
+      "count": 3
+    },
+    {
+      "true": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "predicted": "Tomato___Target_Spot",
+      "count": 3
+    },
+    {
+      "true": "Tomato___Early_blight",
+      "predicted": "Tomato___Late_blight",
+      "count": 3
+    }
+  ],
+  "lowest_f1_classes": [
+    {
+      "class": "Tomato___Early_blight",
+      "f1": 0.9338235294117647,
+      "support": 136
+    },
+    {
+      "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "f1": 0.9343065693430657,
+      "support": 70
+    },
+    {
+      "class": "Tomato___Late_blight",
+      "f1": 0.9664429530201343,
+      "support": 303
+    },
+    {
+      "class": "Corn_(maize)___Northern_Leaf_Blight",
+      "f1": 0.9696969696969697,
+      "support": 147
+    },
+    {
+      "class": "Tomato___Target_Spot",
+      "f1": 0.9723502304147466,
+      "support": 218
+    },
+    {
+      "class": "Tomato___Septoria_leaf_spot",
+      "f1": 0.9757914338919925,
+      "support": 262
+    },
+    {
+      "class": "Pepper,_bell___Bacterial_spot",
+      "f1": 0.9771986970684039,
+      "support": 155
+    },
+    {
+      "class": "Peach___healthy",
+      "f1": 0.9787234042553191,
+      "support": 47
+    }
+  ]
+}

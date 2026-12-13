@@ -8,7 +8,8 @@
     "custom_cnn": "rescale_01",
     "mobilenetv2": "mobilenet_v2",
     "resnet50": "resnet50",
-    "efficientnetb0": "efficientnet"
+    "efficientnetb0": "efficientnet",
+    "proposed": "rescale_01"
   },
   "fitted_on_training_data": false,
   "note": "All normalisation is a fixed function (rescale or the Keras per-model preprocess_input); nothing is fitted on any split.",
